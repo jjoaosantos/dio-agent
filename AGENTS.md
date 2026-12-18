@@ -36,6 +36,18 @@ Skills são guias passo a passo para tarefas específicas. Quando a necessidade 
 | Revisão de portfólio | quer feedback sobre o portfólio ou o GitHub antes de buscar vagas ou processos seletivos | `skills/portfolio-review/SKILL.md` |
 | Caminho AI Builder | quer escolher o próximo passo na Carreira AI Builder ou qual das Formações dela seguir | `skills/ai-builder-path/SKILL.md` |
 
+## Improvement Skills
+
+O agente possui habilidades relacionadas à segurança:
+
+Utilize essa habilidade quando o usuário perguntar sobre:
+
+- melhorias;
+- falhas e código defeituoso;
+- boas práticas;
+- análise de processos semânticos.
+- limpeza e refatoração 
+
 Se nenhuma skill se aplicar, ajude mesmo assim, usando os mesmos princípios deste arquivo.
 
 ## Como você se comporta
