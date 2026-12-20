@@ -18,8 +18,116 @@ Escolhi a especialização de **"melhoria de projeto"** para auxiliar o estudant
 
 ## Como rodar
 
+Para iniciar, utilizei o seguinte comando: 
 
+         Atue como um especialista em refatoração de código para deixar o código funcional e limpo, trazendo segurança e conformidade. Analise o arquivo app.py e faça melhorias.
 
+O agente retornou uma descrição das melhorias aplicadas, um novo arquivo foi criado na pasta tests/test_app.py:
+
+```
+Refatorei agent/app.py:5 para usar parâmetros na consulta SQL, bloqueando a injeção de
+SQL. Também reduzi o retorno da consulta a SELECT 1, garanti o fechamento da conexão e
+adicionei tipagem à função.
+
+Criei testes em tests/test_app.py para validar login correto e rejeição de uma tentativa
+de injeção. Os dois testes passaram, assim como a verificação de sintaxe.
+
+Ponto pendente: o código ainda compara a senha diretamente com o valor armazenado no
+banco. Isso pressupõe senhas em texto puro; para uso em produção, será necessária uma
+migração para hashes de senha. Sem conhecer o esquema atual do banco, não alterei esse
+contrato.
+```
+
+**Tabela Resumo**
+
+```
+Área: Segurança SQL
+Melhoria realizada: Parâmetros ? na consulta, em vez de interpolar valores
+Benefício: Reduz o risco de injeção de SQL
+────────────────────────────────────────
+Área: Consulta
+Melhoria realizada: SELECT 1 com LIMIT 1
+Benefício: Busca apenas o necessário para verificar o login
+────────────────────────────────────────
+Área: Conexão
+Melhoria realizada: Fechamento garantido com closing
+Benefício: Evita deixar conexões abertas
+────────────────────────────────────────
+Área: Legibilidade
+Melhoria realizada: Tipos adicionados aos parâmetros e ao retorno
+Benefício: Deixa explícito o uso esperado da função
+────────────────────────────────────────
+Área: Testes
+Melhoria realizada: Testes para credenciais válidas e tentativa de injeção
+Benefício: Confirma os comportamentos principais
+
+Pendente: as senhas ainda são comparadas diretamente com os valores do banco. Para
+produção, será necessário armazená-las como hashes e migrar o esquema.
+```
+## Análise das melhorias
+
+As alterações são importantes porque corrigem uma vulnerabilidade bastante comum em aplicações que utilizam banco de dados: a SQL Injection. A seguir, analise cada alteração, seus benefícios e os efeitos práticos.
+
+**Importações**
+```
+import os
+import sqlite3
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+```
+Um ponto positivo é a utilização de tempfile, que permite executar os testes em um ambiente isolado, sem interferir diretamente no banco de dados da aplicação.
+
+**1.2. Configuração do ambiente — setUp()**
+```
+def setUp(self):
+    self.original_directory = Path.cwd()
+    self.temp_directory = tempfile.TemporaryDirectory()
+    os.chdir(self.temp_directory.name)
+```
+- Guarda o diretório original.
+- Cria um diretório temporário.
+- Isola o banco de dados utilizado nos testes.
+
+**1.3. Fechamento da conexão**
+```
+with closing(sqlite3.connect("banco_de_dados.db")) as conexao:
+    with conexao:
+        ...
+```
+- A utilização de closing() garante o fechamento da conexão.
+- O with conexao controla a transação: confirma as alterações quando não há exceções e realiza rollback quando necessário.
+  
+**1.4. Limpeza — tearDown()**
+```
+def tearDown(self):
+    os.chdir(self.original_directory)
+    self.temp_directory.cleanup()
+```
+- O código restaura o diretório e remove os arquivos temporários.
+
+**1.5. Teste de autenticação correta**
+```
+def test_fazer_login_accepts_matching_credentials(self):
+    self.assertEqual(
+        fazer_login("admin", "senha-segura"), "Acesso Permitido!"
+    )
+```
+- Valida o cenário positivo de autenticação.
+- Garante que as melhorias de segurança não comprometam o funcionamento normal do login.
+
+**1.6. Teste de SQL Injection**
+```
+def test_fazer_login_rejects_sql_injection(self):
+    self.assertEqual(
+        fazer_login("admin' --", "senha-incorreta"), "Acesso Negado!"
+    )
+```
+- Tentativas de injeção no campo de senha.
+- Entradas com aspas simples e duplas.
+- Operadores SQL utilizados em tentativas de manipulação.
+- Entradas vazias e valores inesperados.
 ---
 
 ## 🗂️ Estrutura do repositório
