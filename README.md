@@ -143,11 +143,14 @@ dio-agent/
 │       └── {improvement-basics.md }    conhecimento básico acerca de técnicas de melhoria de código.
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 │    └──{improvement-analysis}
-         ├── README.MD       explicação geral do comportamento esperado do agente.
-         └── SKILL.MD        contém as habilidades e forma de atuação do agente.            
+│        ├── README.MD       explicação geral do comportamento esperado do agente.
+│         └── SKILL.MD        contém as habilidades e forma de atuação do agente.            
+├── {tests}                  criado pelo agente
+│    └──{test_app.py}
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
+    
 ```
 
 ---
