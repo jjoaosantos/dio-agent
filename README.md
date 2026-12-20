@@ -8,7 +8,7 @@ A atividade pertence ao Projeto Final: Solução Inteligente com Agentes de IA.
 
 ## Especialização
 
-Escolhi a especialização de melhoria de projeto para auxiliar o estudante a melhorar seu código. O Agente baseia-se em técnicas consolidas e frameworks utilizados por profissionais da área para aumentar a performance e eficiência da aplicação desenvolvida
+Escolhi a especialização de **"melhoria de projeto"** para auxiliar o estudante a melhorar seu código. O Agente baseia-se em técnicas consolidas e frameworks utilizados por profissionais da área para aumentar a performance e eficiência da aplicação desenvolvida
 
 - Refatoração: O processo sistemático para melhorar a estrutura, a legibilidade e a eficiência de um programa.
 - Código limpo: desenvolvimento de código simples e de fácil entendimento.
